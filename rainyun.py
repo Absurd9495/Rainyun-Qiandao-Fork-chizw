@@ -1915,8 +1915,8 @@ def run_all_accounts():
         skip_notify, skip_reason = should_skip_notify(
             final_results, failed_count, len(accounts), notify_enabled, notify_only_failure)
         if skip_notify:
-            logger.info(skip_reason)
-        else:
+            # logger.info(skip_reason)
+        # else:
             try:
                 import notify
                 logger.info("正在发送通知...")
@@ -1983,6 +1983,8 @@ def run_all_accounts():
             except Exception as e:
                 logger.warning(f"发送通知失败: {e}")
                 notification_failed = True
+        else:
+            logger.info(skip_reason)
     
     logger.info("任务完成，执行最终清理...")
     cleanup_zombie_processes()
