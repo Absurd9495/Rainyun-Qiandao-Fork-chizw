@@ -82,7 +82,7 @@ def should_skip_notify(final_results, failed_count, total, notify_enabled=True,
         return True, "所有账号签到成功，跳过推送通知（NOTIFY_ONLY_FAILURE=true）"
     already_done_count = len([r for r in final_results if r and r.get('already_done')])
     if failed_count == 0 and already_done_count == total:
-        return False, "本次全部账号均为「今日已签到」，跳过重复推送"
+        return True, "本次全部账号均为「今日已签到」，跳过重复推送"
     return False, ""
 
 # 模块级配置（供导入复用与测试；语义与原 __main__ 定义保持一致）
